@@ -315,7 +315,10 @@
               <span class="ppt-list-meta">${item.size}</span>
             </div>
             <div class="ppt-list-actions">
-              <a class="btn btn-ghost ppt-btn-sm" href="${item.file}" target="_blank" rel="noopener">Buka</a>
+              <button type="button" class="btn btn-ghost ppt-btn-sm"
+                data-preview-pdf="${item.file}"
+                data-preview-title="Minggu ${wk}: ${item.title}"
+                data-preview-name="${item.originalName}">Lihat</button>
               <a class="btn btn-ghost ppt-btn-sm" href="${item.file}" download="${item.originalName}">Unduh</a>
             </div>
           </div>
@@ -334,10 +337,30 @@
             </div>
           </div>
           <div class="ppt-resource-actions">
-            <a class="btn btn-primary ppt-btn" href="${cur.file}" target="_blank" rel="noopener">Buka Slide PDF</a>
+            <button type="button" class="btn btn-primary ppt-btn" id="toggle-module-pdf-btn"
+              data-preview-pdf="${cur.file}"
+              data-preview-title="Minggu ${activeWeek}: ${cur.title}"
+              data-preview-name="${cur.originalName}"
+              aria-expanded="false">Lihat Slide</button>
+            <a class="btn btn-ghost ppt-btn" href="${cur.file}" target="_blank" rel="noopener">Tab Baru</a>
             <a class="btn btn-ghost ppt-btn" href="${cur.file}" download="${cur.originalName}">Unduh</a>
           </div>
         </div>
+
+        <div id="module-pdf-viewer" class="ppt-viewer-panel" hidden>
+          <div class="ppt-viewer-toolbar">
+            <span id="module-pdf-viewer-title" class="ppt-viewer-title">Minggu ${activeWeek}: ${cur.title}</span>
+            <div class="ppt-viewer-tools">
+              <a id="module-pdf-open-tab" class="btn btn-ghost ppt-btn-sm" href="${cur.file}" target="_blank" rel="noopener">Buka Tab Baru</a>
+              <a id="module-pdf-download" class="btn btn-ghost ppt-btn-sm" href="${cur.file}" download="${cur.originalName}">Unduh</a>
+              <button type="button" class="btn btn-ghost ppt-btn-sm" id="close-module-pdf-btn">Tutup</button>
+            </div>
+          </div>
+          <div class="ppt-viewer-frame-wrap">
+            <iframe id="module-pdf-iframe" class="ppt-viewer-iframe" title="Preview Slide Kuliah PDF" loading="lazy"></iframe>
+          </div>
+        </div>
+
         <details class="ppt-all-details">
           <summary class="ppt-all-summary">
             <span>Semua Slide Kuliah (Minggu 8 - 14)</span>
@@ -471,39 +494,57 @@
     const gotoUas = document.getElementById("goto-uas-btn");
     if (gotoUas) gotoUas.addEventListener("click", () => switchView("uas"));
 
-    root.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    const pdfViewer = document.getElementById("module-pdf-viewer");
+    const pdfIframe = document.getElementById("module-pdf-iframe");
+    const pdfTitleEl = document.getElementById("module-pdf-viewer-title");
+    const pdfTabLink = document.getElementById("module-pdf-open-tab");
+    const pdfDlLink = document.getElementById("module-pdf-download");
+    const mainToggleBtn = document.getElementById("toggle-module-pdf-btn");
+    const closePdfBtn = document.getElementById("close-module-pdf-btn");
+
+    function closePdfViewer() {
+      if (!pdfViewer) return;
+      pdfViewer.hidden = true;
+      if (mainToggleBtn) {
+        mainToggleBtn.textContent = "Lihat Slide";
+        mainToggleBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function openPdfViewer(file, title, downloadName) {
+      if (!pdfViewer || !pdfIframe) return;
+      const targetSrc = `${file}#view=FitH`;
+      if (pdfIframe.getAttribute("src") !== targetSrc) {
+        pdfIframe.setAttribute("src", targetSrc);
+      }
+      if (pdfTitleEl) pdfTitleEl.textContent = title;
+      if (pdfTabLink) pdfTabLink.setAttribute("href", file);
+      if (pdfDlLink) {
+        pdfDlLink.setAttribute("href", file);
+        pdfDlLink.setAttribute("download", downloadName);
+      }
+      pdfViewer.hidden = false;
+      if (mainToggleBtn) {
+        mainToggleBtn.textContent = "Tutup Slide";
+        mainToggleBtn.setAttribute("aria-expanded", "true");
+      }
+      pdfViewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    root.querySelectorAll("[data-preview-pdf]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = document.getElementById(btn.getAttribute("data-copy-target"));
-        if (!target) return;
-        const text = target.textContent || "";
-        const done = () => {
-          const prev = btn.textContent;
-          btn.textContent = "Tersalin!";
-          setTimeout(() => {
-            btn.textContent = prev;
-          }, 1500);
-        };
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(text).then(done).catch(() => {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            done();
-          });
+        const file = btn.getAttribute("data-preview-pdf");
+        const title = btn.getAttribute("data-preview-title") || "Slide Kuliah PDF";
+        const name = btn.getAttribute("data-preview-name") || "slide.pdf";
+        if (btn === mainToggleBtn && pdfViewer && !pdfViewer.hidden && pdfIframe && pdfIframe.getAttribute("src") === `${file}#view=FitH`) {
+          closePdfViewer();
         } else {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          done();
+          openPdfViewer(file, title, name);
         }
       });
     });
+
+    if (closePdfBtn) closePdfBtn.addEventListener("click", closePdfViewer);
 
     bindSlideButtons(root);
     renderMath(root);
