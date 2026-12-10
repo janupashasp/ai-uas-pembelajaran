@@ -1743,36 +1743,16 @@ img {
 /* Inline PDF Viewer Panel */
 .ppt-viewer-panel {
   border-top: 1px solid var(--border);
+  padding: 16px 18px 18px;
   background: var(--bg-surface);
-}
-
-.ppt-viewer-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-callout);
-}
-
-.ppt-viewer-title {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--text-primary);
-}
-
-.ppt-viewer-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
 }
 
 .ppt-viewer-frame-wrap {
   width: 100%;
-  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
 }
 
 .ppt-viewer-iframe {
@@ -1783,6 +1763,9 @@ img {
 }
 
 @media (max-width: 640px) {
+  .ppt-viewer-panel {
+    padding: 12px;
+  }
   .ppt-viewer-iframe {
     height: 440px;
   }
