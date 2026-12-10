@@ -317,7 +317,8 @@
             <div class="ppt-list-actions">
               <button type="button" class="btn btn-ghost ppt-btn-sm"
                 data-preview-pdf="${item.file}"
-                data-preview-title="Minggu ${wk}: ${item.title}"
+                data-preview-title="Slide Kuliah Minggu ${wk}: ${item.title}"
+                data-preview-meta="${item.originalName} · ${item.size}"
                 data-preview-name="${item.originalName}">Lihat</button>
               <a class="btn btn-ghost ppt-btn-sm" href="${item.file}" download="${item.originalName}">Unduh</a>
             </div>
@@ -332,30 +333,23 @@
           <div class="ppt-resource-left">
             <span class="ppt-file-badge" aria-hidden="true">PDF</span>
             <div class="ppt-resource-text">
-              <div class="ppt-resource-title">Slide Kuliah Minggu ${activeWeek}: ${cur.title}</div>
-              <div class="ppt-resource-meta">${cur.originalName} · ${cur.size}</div>
+              <div id="module-pdf-title" class="ppt-resource-title">Slide Kuliah Minggu ${activeWeek}: ${cur.title}</div>
+              <div id="module-pdf-meta" class="ppt-resource-meta">${cur.originalName} · ${cur.size}</div>
             </div>
           </div>
           <div class="ppt-resource-actions">
             <button type="button" class="btn btn-primary ppt-btn" id="toggle-module-pdf-btn"
               data-preview-pdf="${cur.file}"
-              data-preview-title="Minggu ${activeWeek}: ${cur.title}"
+              data-preview-title="Slide Kuliah Minggu ${activeWeek}: ${cur.title}"
+              data-preview-meta="${cur.originalName} · ${cur.size}"
               data-preview-name="${cur.originalName}"
               aria-expanded="false">Lihat Slide</button>
-            <a class="btn btn-ghost ppt-btn" href="${cur.file}" target="_blank" rel="noopener">Tab Baru</a>
-            <a class="btn btn-ghost ppt-btn" href="${cur.file}" download="${cur.originalName}">Unduh</a>
+            <a id="module-pdf-open-tab" class="btn btn-ghost ppt-btn" href="${cur.file}" target="_blank" rel="noopener">Tab Baru</a>
+            <a id="module-pdf-download" class="btn btn-ghost ppt-btn" href="${cur.file}" download="${cur.originalName}">Unduh</a>
           </div>
         </div>
 
         <div id="module-pdf-viewer" class="ppt-viewer-panel" hidden>
-          <div class="ppt-viewer-toolbar">
-            <span id="module-pdf-viewer-title" class="ppt-viewer-title">Minggu ${activeWeek}: ${cur.title}</span>
-            <div class="ppt-viewer-tools">
-              <a id="module-pdf-open-tab" class="btn btn-ghost ppt-btn-sm" href="${cur.file}" target="_blank" rel="noopener">Buka Tab Baru</a>
-              <a id="module-pdf-download" class="btn btn-ghost ppt-btn-sm" href="${cur.file}" download="${cur.originalName}">Unduh</a>
-              <button type="button" class="btn btn-ghost ppt-btn-sm" id="close-module-pdf-btn">Tutup</button>
-            </div>
-          </div>
           <div class="ppt-viewer-frame-wrap">
             <iframe id="module-pdf-iframe" class="ppt-viewer-iframe" title="Preview Slide Kuliah PDF" loading="lazy"></iframe>
           </div>
@@ -496,11 +490,11 @@
 
     const pdfViewer = document.getElementById("module-pdf-viewer");
     const pdfIframe = document.getElementById("module-pdf-iframe");
-    const pdfTitleEl = document.getElementById("module-pdf-viewer-title");
+    const pdfTitleEl = document.getElementById("module-pdf-title");
+    const pdfMetaEl = document.getElementById("module-pdf-meta");
     const pdfTabLink = document.getElementById("module-pdf-open-tab");
     const pdfDlLink = document.getElementById("module-pdf-download");
     const mainToggleBtn = document.getElementById("toggle-module-pdf-btn");
-    const closePdfBtn = document.getElementById("close-module-pdf-btn");
 
     function closePdfViewer() {
       if (!pdfViewer) return;
@@ -511,13 +505,14 @@
       }
     }
 
-    function openPdfViewer(file, title, downloadName) {
+    function openPdfViewer(file, title, meta, downloadName) {
       if (!pdfViewer || !pdfIframe) return;
       const targetSrc = `${file}#view=FitH`;
       if (pdfIframe.getAttribute("src") !== targetSrc) {
         pdfIframe.setAttribute("src", targetSrc);
       }
       if (pdfTitleEl) pdfTitleEl.textContent = title;
+      if (pdfMetaEl && meta) pdfMetaEl.textContent = meta;
       if (pdfTabLink) pdfTabLink.setAttribute("href", file);
       if (pdfDlLink) {
         pdfDlLink.setAttribute("href", file);
@@ -527,6 +522,10 @@
       if (mainToggleBtn) {
         mainToggleBtn.textContent = "Tutup Slide";
         mainToggleBtn.setAttribute("aria-expanded", "true");
+        mainToggleBtn.setAttribute("data-preview-pdf", file);
+        mainToggleBtn.setAttribute("data-preview-title", title);
+        if (meta) mainToggleBtn.setAttribute("data-preview-meta", meta);
+        mainToggleBtn.setAttribute("data-preview-name", downloadName);
       }
       pdfViewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -535,16 +534,15 @@
       btn.addEventListener("click", () => {
         const file = btn.getAttribute("data-preview-pdf");
         const title = btn.getAttribute("data-preview-title") || "Slide Kuliah PDF";
+        const meta = btn.getAttribute("data-preview-meta") || "";
         const name = btn.getAttribute("data-preview-name") || "slide.pdf";
-        if (btn === mainToggleBtn && pdfViewer && !pdfViewer.hidden && pdfIframe && pdfIframe.getAttribute("src") === `${file}#view=FitH`) {
+        if (btn === mainToggleBtn && pdfViewer && !pdfViewer.hidden) {
           closePdfViewer();
         } else {
-          openPdfViewer(file, title, name);
+          openPdfViewer(file, title, meta, name);
         }
       });
     });
-
-    if (closePdfBtn) closePdfBtn.addEventListener("click", closePdfViewer);
 
     bindSlideButtons(root);
     renderMath(root);
