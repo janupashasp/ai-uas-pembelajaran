@@ -1083,6 +1083,11 @@
                 </tbody>
               </table>
             </div>
+            <div class="uas-cycle-note" role="note">
+              <strong>Rumus Jumlah Parse Tree (Bilangan Catalan):</strong>
+              $$C_n = \\frac{(2n)!}{(n+1)! \\cdot n!}$$
+              <em>(di mana $n$ adalah jumlah Prepositional Phrase yang menempel berantai, dan $C_n$ adalah jumlah kemungkinan struktur parse tree yang berbeda; contoh: $n=2 \\rightarrow C_2 = 5$, $n=3 \\rightarrow C_3 = 14$).</em>
+            </div>
             <p class="uas-worked-conclusion"><strong>Inti (a):</strong> Ambiguitas menyebabkan ledakan kemungkinan interpretasi (misal pada PP attachment mengikuti Bilangan Catalan) dan membuat sistem NLP seperti <em>machine translation</em>, <em>QA</em>, atau <em>sentiment analysis</em> rentan salah makna jika tidak melakukan disambiguasi konteks.</p>
           </div>
 
@@ -1123,9 +1128,16 @@
         </summary>
         <div class="uas-worked-body">
           <div class="uas-worked-section">
-            <h4>Langkah 1: Hitung Gini Awal (Root) &amp; Pilih Split Level 1</h4>
+            <h4>Langkah 1: Rumus Gini Index, Hitung Root &amp; Pilih Split Level 1</h4>
+            <div class="uas-cycle-note" role="note">
+              <strong>Rumus yang Digunakan (CART - Gini Index):</strong><br>
+              1. <strong>Gini Impurity suatu node:</strong> $$\\text{Gini}(D) = 1 - \\sum_{i=1}^{c} p_i^2$$
+              <em>(di mana $p_i$ adalah proporsi data kelas ke-$i$ di node $D$, dan $c$ adalah jumlah kelas target; $\\text{Gini} = 0$ berarti node sudah murni/homogen).</em><br>
+              2. <strong>Weighted Gini untuk split atribut $A$:</strong> $$\\text{Gini}_A(D) = \\sum_{j=1}^{v} \\frac{|D_j|}{|D|} \\cdot \\text{Gini}(D_j)$$
+              <em>(di mana $|D_j|$ adalah jumlah data pada cabang ke-$j$, $|D|$ adalah total data node induk, dan $v$ adalah jumlah cabang atribut $A$; pilih atribut dengan nilai $\\text{Gini}_A(D)$ <strong>paling kecil</strong>).</em>
+            </div>
             <p class="uas-worked-meta">Total data $N = 11$ baris dengan target <code>Go Hiking?</code>: <strong>4 Yes (Y)</strong> dan <strong>7 No (N)</strong>.</p>
-            <p class="uas-worked-meta">$$\\text{Gini}(D) = 1 - \\left(\\left(\\frac{4}{11}\\right)^2 + \\left(\\frac{7}{11}\\right)^2\\right) = 1 - \\frac{16 + 49}{121} = \\frac{56}{121} \\approx 0.4628$$</p>
+            <p class="uas-worked-meta">$$\\text{Gini}(D) = 1 - \\left(\\left(\\frac{4}{11}\\right)^2 + \\left(\\frac{7}{11}\\right)^2\\right) = 1 - \\frac{16 + 49}{121} = \\frac{56}{121} \\approx 0.4628$$ <em>(di mana $\\frac{4}{11}$ proporsi kelas Yes dan $\\frac{7}{11}$ proporsi kelas No).</em></p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
@@ -1300,9 +1312,14 @@
         </summary>
         <div class="uas-worked-body">
           <div class="uas-worked-section">
-            <h4>Iterasi 1: Assignment Step &amp; Update Centroid</h4>
+            <h4>Iterasi 1: Rumus, Assignment Step &amp; Update Centroid</h4>
             <div class="uas-cycle-note" role="note">
-              <strong>Inisialisasi:</strong> $\\mu_1^{(0)} = \\text{Obs } 2 = (1, 3)$ dan $\\mu_2^{(0)} = \\text{Obs } 5 = (6, 2)$. Untuk membandingkan jarak terdekat tanpa akar kuadrat, gunakan <strong>kuadrat jarak Euclidean</strong> $d^2 = (X_1 - \\mu_x)^2 + (X_2 - \\mu_y)^2$.
+              <strong>Inisialisasi &amp; Rumus K-Means:</strong><br>
+              - Centroid awal: $\\mu_1^{(0)} = \\text{Obs } 2 = (1, 3)$ dan $\\mu_2^{(0)} = \\text{Obs } 5 = (6, 2)$.<br>
+              - <strong>Kuadrat Jarak Euclidean:</strong> $$d^2(\\mathbf{x}, \\boldsymbol{\\mu}) = (X_1 - \\mu_x)^2 + (X_2 - \\mu_y)^2$$
+              <em>(di mana $(X_1, X_2)$ adalah koordinat titik observasi dan $(\\mu_x, \\mu_y)$ adalah koordinat centroid klaster; memakai $d^2$ tanpa akar kuadrat memberi urutan jarak terdekat yang sama dan lebih cepat dihitung manual).</em><br>
+              - <strong>Update Centroid Baru:</strong> $$\\boldsymbol{\\mu}_k = \\left(\\frac{1}{|C_k|}\\sum_{i \\in C_k} X_{i1},\\; \\frac{1}{|C_k|}\\sum_{i \\in C_k} X_{i2}\\right)$$
+              <em>(di mana $|C_k|$ adalah jumlah anggota klaster $C_k$, serta $X_{i1}, X_{i2}$ adalah koordinat tiap anggota di klaster $C_k$).</em>
             </div>
             <div class="table-wrap">
               <table class="data-table">
@@ -1472,6 +1489,11 @@
                 <rect x="414" y="169" width="12" height="12" transform="rotate(45 420 175)" fill="var(--accent-amber)" stroke="var(--text-primary)" stroke-width="1.2" />
                 <text x="424" y="198" font-size="11" font-weight="700" fill="var(--accent-amber)">μ2(5, 1)</text>
               </svg>
+            </div>
+            <div class="uas-cycle-note" role="note">
+              <strong>Rumus Evaluasi WCSS (Within-Cluster Sum of Squares):</strong>
+              $$\\text{WCSS} = \\sum_{k=1}^{K} \\sum_{\\mathbf{x} \\in C_k} d^2(\\mathbf{x}, \\boldsymbol{\\mu}_k)$$
+              <em>(di mana $K$ adalah jumlah klaster dan $d^2(\\mathbf{x}, \\boldsymbol{\\mu}_k)$ adalah kuadrat jarak tiap anggota ke centroid klasternya; nilai WCSS makin kecil berarti klaster makin rapat).</em>
             </div>
             <p class="uas-worked-conclusion"><strong>Kesimpulan:</strong> Konvergen pada Iterasi 2 dengan <strong>$C_1 = \\{1, 2, 3\\}$</strong> ($\\mu_1 = (2/3, 11/3)$) dan <strong>$C_2 = \\{4, 5, 6\\}$</strong> ($\\mu_2 = (5, 1)$), serta $\\text{WCSS} = \\frac{4}{3} + 4 = \\frac{16}{3} \\approx 5.33$.</p>
           </div>
