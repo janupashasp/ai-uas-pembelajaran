@@ -1771,3 +1771,56 @@ img {
     height: 440px;
   }
 }
+
+/* ==========================================================================
+   Confetti Overlay, Celebration Toast, & Quiz Retry Button
+   ========================================================================== */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.celebration-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 16px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9998;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--core-navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-layer);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.celebration-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.quiz-feedback-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.quiz-retry-btn {
+  padding: 5px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: var(--bg-card);
+}
