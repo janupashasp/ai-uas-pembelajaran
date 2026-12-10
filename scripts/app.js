@@ -60,6 +60,118 @@
     }
   }
 
+  // ---------- Confetti & Celebration Feedback ----------
+  let toastTimer = null;
+
+  function showCelebrationToast(message) {
+    let toast = document.getElementById("ka-celebration-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "ka-celebration-toast";
+      toast.className = "celebration-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.remove("is-visible");
+    // Trigger reflow to restart animation on rapid clicks
+    void toast.offsetWidth;
+    toast.classList.add("is-visible");
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2400);
+  }
+
+  function launchConfetti(originRect, count = 55) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.className = "confetti-canvas";
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    const originX = originRect ? originRect.left + originRect.width / 2 : window.innerWidth / 2;
+    const originY = originRect ? Math.min(Math.max(originRect.top + originRect.height / 2, 80), window.innerHeight - 80) : window.innerHeight * 0.35;
+    const colors = ["#DC3545", "#FB7185", "#059669", "#F59E0B", "#3B82F6", "#EC4899"];
+
+    const particles = Array.from({ length: count }, () => {
+      const angle = (Math.random() * Math.PI * 1.4) - Math.PI * 1.2;
+      const speed = 4.5 + Math.random() * 8.5;
+      return {
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 4,
+        vy: Math.sin(angle) * speed - 2.5,
+        size: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25,
+        alpha: 1,
+        shape: Math.random() > 0.35 ? "rect" : "circle"
+      };
+    });
+
+    const startTime = performance.now();
+    const duration = 1400;
+
+    function tick(now) {
+      const elapsed = now - startTime;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let alive = false;
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28; // gravity
+        p.vx *= 0.985;
+        p.rotation += p.vRot;
+        if (elapsed > duration * 0.6) {
+          p.alpha = Math.max(0, 1 - (elapsed - duration * 0.6) / (duration * 0.4));
+        }
+        if (p.alpha > 0.02 && p.y < canvas.height + 20) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          if (p.shape === "rect") {
+            ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      if (alive && elapsed < duration + 100) {
+        requestAnimationFrame(tick);
+      } else {
+        canvas.remove();
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function triggerCelebration(message, originRect, count = 55) {
+    showCelebrationToast(message);
+    launchConfetti(originRect, count);
+  }
+
   // ---------- Theme Toggle ----------
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEYS.theme) || "light";
@@ -465,6 +577,7 @@
     root.querySelectorAll(".subtopic-check").forEach((cb) => {
       cb.addEventListener("change", () => {
         const id = cb.getAttribute("data-st-id");
+        const rect = cb.getBoundingClientRect();
         if (cb.checked) {
           if (!state.completedSubtopics.includes(id)) state.completedSubtopics.push(id);
         } else {
@@ -473,6 +586,18 @@
         saveJson(STORAGE_KEYS.completed, state.completedSubtopics);
         updateGlobalProgress();
         renderSidebarModules();
+
+        const newDoneInMod = mod.subtopics.filter((st) => state.completedSubtopics.includes(st.id)).length;
+        const modPill = root.querySelector(".view-header .progress-pill strong");
+        if (modPill) modPill.textContent = `${newDoneInMod}/${mod.subtopics.length}`;
+
+        if (cb.checked) {
+          if (newDoneInMod === mod.subtopics.length) {
+            triggerCelebration(`🏆 Mantap! Semua topik Minggu ${mod.week} sudah paham!`, rect, 85);
+          } else {
+            triggerCelebration("🎉 Keren! Topik ditandai Sudah Paham!", rect, 50);
+          }
+        }
       });
     });
 
@@ -1848,7 +1973,10 @@
                     ? `
                   <div class="callout ${isCorrect ? "callout-tip" : "callout-warning"}">
                     <strong>${isCorrect ? "Benar!" : "Kurang Tepat."}</strong> ${q.explanation}
-                    <br><span class="quiz-ref">Referensi: ${q.slideRef}</span>
+                    <div class="quiz-feedback-footer">
+                      <span class="quiz-ref">Referensi: ${q.slideRef}</span>
+                      ${!isCorrect ? `<button type="button" class="btn btn-ghost quiz-retry-btn" data-retry-qid="${q.id}">Coba Ulang</button>` : ""}
+                    </div>
                   </div>
                 `
                     : ""
@@ -1896,7 +2024,22 @@
       btn.addEventListener("click", () => {
         const qid = btn.getAttribute("data-qid");
         const opt = Number(btn.getAttribute("data-opt"));
+        const rect = btn.getBoundingClientRect();
+        const qObj = allQ.find((item) => item.id === qid);
+        const isCorrect = qObj && opt === qObj.answerIndex;
         state.quizAnswers[qid] = opt;
+        saveJson(STORAGE_KEYS.quiz, state.quizAnswers);
+        renderCurrentView();
+        if (isCorrect) {
+          triggerCelebration("🎉 Benar! Mantap, lanjutkan!", rect, 60);
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-retry-qid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.getAttribute("data-retry-qid");
+        delete state.quizAnswers[qid];
         saveJson(STORAGE_KEYS.quiz, state.quizAnswers);
         renderCurrentView();
       });
