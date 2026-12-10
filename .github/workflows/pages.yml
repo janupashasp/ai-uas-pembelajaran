@@ -32,11 +32,10 @@ jobs:
         with:
           path: |
             index.html
-            .nojekyll
             assets/
             scripts/
             styles/
-          include-hidden-files: true
+
 
       - name: Deploy to GitHub Pages
         id: deployment
