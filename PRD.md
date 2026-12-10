@@ -526,3 +526,6 @@ Seluruh 5 nomor soal (termasuk sub-bagian `a` dan `b`) dibedah menggunakan antar
    - **Error State**: fallback informatif bila aset gambar slide atau CDN KaTeX gagal dimuat (menyajikan deskripsi teks alternatif lengkap dan representasi rumus teks yang tetap terbaca).
 2. **Standar Kualitas & Delivery Gate (`antislop during`)**:
    - Seluruh persyaratan pada `DESIGN.md` (WCAG AA contrast, keyboard navigation `Tab`/`Enter`/`Escape`, `44x44px` tap target, zero horizontal overflow, light & dark mode konsisten, zero *em-dash* `U+2014`, zero dead controls) wajib lolos verifikasi sebelum aplikasi diserahkan pada fase pembangunan berikutnya.
+
+
+abaikan line ini : i
