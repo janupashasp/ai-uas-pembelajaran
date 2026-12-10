@@ -1,24 +1,24 @@
-/* DESIGN.md Tokens: Swiss Academic Editorial (UGM Navy + Royal Blue + Amber) */
+/* Soft Editorial Pink & Rose-Red Theme (Calm, High-Readability Study Palette) */
 :root {
-  --bg-page: #F8FAFC;
+  --bg-page: #FFF7F9;
   --bg-card: #FFFFFF;
-  --bg-surface: #F1F5F9;
-  --bg-callout: #EFF6FF;
-  --bg-warn: #FFFBEB;
-  --border: #CBD5E1;
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  --core-navy: #0C2340;
-  --core-blue: #1D4ED8;
-  --accent-amber: #B45309;
+  --bg-surface: #FDEEF2;
+  --bg-callout: #FCE7EE;
+  --bg-warn: #FFF3F0;
+  --border: #F3C6D3;
+  --text-primary: #2B141C;
+  --text-secondary: #593542;
+  --text-muted: #7A5362;
+  --core-navy: #7F1D3A;
+  --core-blue: #BE123C;
+  --accent-amber: #E11D48;
   --accent-amber-text: #FFFFFF;
-  --accent-gold-on-navy: #FBBF24;
-  --semantic-pass: #047857;
-  --semantic-pass-bg: #ECFDF5;
+  --accent-gold-on-navy: #FBCFE8;
+  --semantic-pass: #0F766E;
+  --semantic-pass-bg: #F0FDFA;
   --semantic-fail: #B91C1C;
   --semantic-fail-bg: #FEF2F2;
-  --shadow-layer: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-layer: 0 8px 24px rgba(127, 29, 58, 0.10);
   --font-heading: 'Crimson Pro', Georgia, serif;
   --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
@@ -28,24 +28,24 @@
 }
 
 [data-theme="dark"] {
-  --bg-page: #0B1120;
-  --bg-card: #111C33;
-  --bg-surface: #172542;
-  --bg-callout: #132340;
-  --bg-warn: #2A1F0D;
-  --border: #293D63;
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #CBD5E1;
-  --core-navy: #07101D;
-  --core-blue: #60A5FA;
-  --accent-amber: #FBBF24;
-  --accent-amber-text: #0B1120;
-  --accent-gold-on-navy: #FBBF24;
-  --semantic-pass: #34D399;
-  --semantic-pass-bg: #064E3B;
-  --semantic-fail: #F87171;
-  --semantic-fail-bg: #450A0A;
+  --bg-page: #1A0E14;
+  --bg-card: #26151D;
+  --bg-surface: #331C27;
+  --bg-callout: #3B1E2C;
+  --bg-warn: #3A2020;
+  --border: #542D3F;
+  --text-primary: #FDF2F6;
+  --text-secondary: #DFB8C7;
+  --text-muted: #C494A8;
+  --core-navy: #4C1125;
+  --core-blue: #FB7185;
+  --accent-amber: #F472B6;
+  --accent-amber-text: #1A0E14;
+  --accent-gold-on-navy: #FBCFE8;
+  --semantic-pass: #5EEAD4;
+  --semantic-pass-bg: #134E4A;
+  --semantic-fail: #FDA4AF;
+  --semantic-fail-bg: #4C0519;
   --shadow-layer: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
