@@ -1344,3 +1344,398 @@ img {
   border: 1px dashed var(--border);
   border-radius: var(--radius-lg);
 }
+
+/* ==========================================================================
+   Card 1 UAS: Clean Information Architecture (Soal + Dropdown Pembahasan)
+   ========================================================================== */
+.card-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uas-guide-slot {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.uas-guide-slot > .bullet-list:first-child {
+  margin-top: 0;
+}
+
+.uas-q1-prompt-wrap {
+  position: relative;
+  margin-top: 8px;
+}
+
+.uas-copy-btn {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.uas-copy-float {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--bg-card);
+}
+
+.uas-verbatim-box {
+  margin: 0;
+  padding: 16px 76px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.uas-worked-details {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.uas-worked-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-callout);
+  transition: background-color 0.15s ease;
+}
+
+.uas-worked-summary::-webkit-details-marker {
+  display: none;
+}
+
+.uas-worked-summary:hover {
+  filter: brightness(0.98);
+}
+
+.uas-worked-summary-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uas-worked-chevron {
+  font-size: 0.85rem;
+  color: var(--core-blue);
+  transition: transform 0.2s ease;
+}
+
+.uas-worked-details[open] .uas-worked-chevron {
+  transform: rotate(180deg);
+}
+
+.uas-worked-body {
+  padding: 16px;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.uas-worked-section h4 {
+  margin: 0 0 8px 0;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.uas-worked-photo-wrap {
+  max-width: 420px;
+}
+
+.uas-worked-photo-btn {
+  width: 100%;
+}
+
+.uas-worked-photo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.uas-worked-ol {
+  margin: 0 0 12px 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.uas-tree-wrap {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  overflow-x: auto;
+}
+
+.uas-tree-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.uas-tree-svg {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  display: block;
+}
+
+.uas-worked-conclusion {
+  margin: 10px 0 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--semantic-pass-bg);
+  border-left: 3px solid var(--semantic-pass);
+  color: var(--text-primary);
+}
+
+.uas-worked-meta {
+  margin: 0 0 8px 0;
+  color: var(--text-secondary);
+}
+
+.uas-cycle-note {
+  margin: 0 0 12px 0;
+}
+
+.uas-worked-body .data-table th {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Card 1 Tab Bar (Soal | Panduan | Buka Simulator) */
+.uas-card-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  margin: 4px 0 16px 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.uas-card-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.uas-card-tab:hover {
+  color: var(--text-primary);
+}
+
+.uas-card-tab.is-active {
+  background: var(--bg-card);
+  color: var(--core-blue);
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.uas-q1-image-wrap {
+  margin-bottom: 14px;
+}
+
+.uas-q1-image-btn {
+  width: 100%;
+  padding: 8px;
+  background: #FFFFFF;
+}
+
+.uas-q1-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.uas-cycle-note {
+  margin: 0 0 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-callout);
+  border-left: 3px solid var(--core-blue);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Slide Kuliah PDF Resource Bar (Halaman Modul Visual)
+   ========================================================================== */
+.ppt-resource-card {
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.ppt-resource-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.ppt-resource-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ppt-file-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-callout);
+  border: 1px solid var(--core-blue);
+  color: var(--core-blue);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ppt-resource-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+
+.ppt-resource-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.ppt-resource-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ppt-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ppt-all-details {
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.ppt-all-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ppt-all-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ppt-all-details[open] .uas-worked-chevron {
+  transform: rotate(180deg);
+}
+
+.ppt-all-list {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding: 8px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ppt-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+
+.ppt-list-row.is-current {
+  background: var(--bg-callout);
+  border-color: var(--border);
+}
+
+.ppt-list-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ppt-list-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.ppt-list-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ppt-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ppt-btn-sm {
+  text-decoration: none;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
