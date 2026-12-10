@@ -1143,7 +1143,7 @@
                 <thead>
                   <tr>
                     <th>Atribut Kandidat</th>
-                    <th>Distribusi Cabang</th>
+                    <th>Penjabaran Gini Tiap Cabang</th>
                     <th>Weighted Gini</th>
                     <th>Status</th>
                   </tr>
@@ -1151,20 +1151,29 @@
                 <tbody>
                   <tr>
                     <td><strong>Weekend?</strong></td>
-                    <td><code>N</code>: 3 (0Y, 3N) -&gt; Gini = <code>0</code><br><code>Y</code>: 8 (4Y, 4N) -&gt; Gini = <code>0.5</code></td>
+                    <td>
+                      <code>N</code> (3: 0Y, 3N): $1 - \\left(0^2 + \\left(\\frac{3}{3}\\right)^2\\right) = 0$<br>
+                      <code>Y</code> (8: 4Y, 4N): $1 - \\left(\\left(\\frac{4}{8}\\right)^2 + \\left(\\frac{4}{8}\\right)^2\\right) = 1 - (0.25 + 0.25) = 0.5$
+                    </td>
                     <td>$\\frac{3}{11}(0) + \\frac{8}{11}(0.5) = \\frac{4}{11} \\approx \\mathbf{0.3636}$</td>
                     <td><strong>Terpilih (Root)</strong></td>
                   </tr>
                   <tr>
                     <td><strong>Weather</strong></td>
-                    <td><code>S</code>: 6 (3Y, 3N) -&gt; Gini = <code>0.5</code><br><code>R</code>: 5 (1Y, 4N) -&gt; Gini = <code>0.32</code></td>
-                    <td>$\\frac{6}{11}(0.5) + \\frac{5}{11}(0.32) \\approx 0.4182$</td>
+                    <td>
+                      <code>S</code> (6: 3Y, 3N): $1 - \\left(\\left(\\frac{3}{6}\\right)^2 + \\left(\\frac{3}{6}\\right)^2\\right) = 1 - 0.5 = 0.5$<br>
+                      <code>R</code> (5: 1Y, 4N): $1 - \\left(\\left(\\frac{1}{5}\\right)^2 + \\left(\\frac{4}{5}\\right)^2\\right) = 1 - \\frac{17}{25} = \\frac{8}{25} = 0.32$
+                    </td>
+                    <td>$\\frac{6}{11}(0.5) + \\frac{5}{11}(0.32) = \\frac{23}{55} \\approx 0.4182$</td>
                     <td>Lebih besar</td>
                   </tr>
                   <tr>
                     <td><strong>Company?</strong></td>
-                    <td><code>Y</code>: 7 (3Y, 4N) -&gt; Gini = <code>0.4898</code><br><code>N</code>: 4 (1Y, 3N) -&gt; Gini = <code>0.375</code></td>
-                    <td>$\\frac{7}{11}(0.4898) + \\frac{4}{11}(0.375) \\approx 0.4481$</td>
+                    <td>
+                      <code>Y</code> (7: 3Y, 4N): $1 - \\left(\\left(\\frac{3}{7}\\right)^2 + \\left(\\frac{4}{7}\\right)^2\\right) = 1 - \\frac{25}{49} = \\frac{24}{49} \\approx 0.4898$<br>
+                      <code>N</code> (4: 1Y, 3N): $1 - \\left(\\left(\\frac{1}{4}\\right)^2 + \\left(\\frac{3}{4}\\right)^2\\right) = 1 - \\frac{10}{16} = \\frac{6}{16} = 0.375$
+                    </td>
+                    <td>$\\frac{7}{11}\\left(\\frac{24}{49}\\right) + \\frac{4}{11}\\left(\\frac{6}{16}\\right) = \\frac{24}{77} + \\frac{3}{22} \\approx 0.4481$</td>
                     <td>Lebih besar</td>
                   </tr>
                 </tbody>
@@ -1180,7 +1189,7 @@
                 <thead>
                   <tr>
                     <th>Atribut Tersisa</th>
-                    <th>Distribusi Cabang</th>
+                    <th>Penjabaran Gini Tiap Cabang</th>
                     <th>Weighted Gini</th>
                     <th>Status</th>
                   </tr>
@@ -1188,14 +1197,20 @@
                 <tbody>
                   <tr>
                     <td><strong>Weather</strong></td>
-                    <td><code>S</code>: 4 (3Y, 1N) -&gt; Gini = <code>0.375</code><br><code>R</code>: 4 (1Y, 3N) -&gt; Gini = <code>0.375</code></td>
+                    <td>
+                      <code>S</code> (4: 3Y, 1N): $1 - \\left(\\left(\\frac{3}{4}\\right)^2 + \\left(\\frac{1}{4}\\right)^2\\right) = 1 - \\frac{10}{16} = \\frac{6}{16} = 0.375$<br>
+                      <code>R</code> (4: 1Y, 3N): $1 - \\left(\\left(\\frac{1}{4}\\right)^2 + \\left(\\frac{3}{4}\\right)^2\\right) = 1 - \\frac{10}{16} = \\frac{6}{16} = 0.375$
+                    </td>
                     <td>$\\frac{4}{8}(0.375) + \\frac{4}{8}(0.375) = \\mathbf{0.3750}$</td>
                     <td><strong>Terpilih (Level 2)</strong></td>
                   </tr>
                   <tr>
                     <td><strong>Company?</strong></td>
-                    <td><code>Y</code>: 5 (3Y, 2N) -&gt; Gini = <code>0.48</code><br><code>N</code>: 3 (1Y, 2N) -&gt; Gini = <code>0.4444</code></td>
-                    <td>$\\frac{5}{8}(0.48) + \\frac{3}{8}(0.4444) \\approx 0.4667$</td>
+                    <td>
+                      <code>Y</code> (5: 3Y, 2N): $1 - \\left(\\left(\\frac{3}{5}\\right)^2 + \\left(\\frac{2}{5}\\right)^2\\right) = 1 - \\frac{13}{25} = \\frac{12}{25} = 0.48$<br>
+                      <code>N</code> (3: 1Y, 2N): $1 - \\left(\\left(\\frac{1}{3}\\right)^2 + \\left(\\frac{2}{3}\\right)^2\\right) = 1 - \\frac{5}{9} = \\frac{4}{9} \\approx 0.4444$
+                    </td>
+                    <td>$\\frac{5}{8}(0.48) + \\frac{3}{8}\\left(\\frac{4}{9}\\right) = \\frac{7}{15} \\approx 0.4667$</td>
                     <td>Lebih besar</td>
                   </tr>
                 </tbody>
@@ -1206,8 +1221,14 @@
           <div class="uas-worked-section">
             <h4>Langkah 3: Split Level 3 (Atribut Tersisa <code>Company?</code>) &amp; Pohon Keputusan</h4>
             <ul class="bullet-list">
-              <li><strong>Cabang <code>Weekend=Y, Weather=S</code> (4 baris: 3Y, 1N):</strong> <code>Company=Y</code> (2Y, 0N -&gt; <strong>Leaf: Yes</strong>, Gini=0); <code>Company=N</code> (1Y, 1N -&gt; seri 50:50, mayoritas parent = <strong>Yes / Tie</strong>).</li>
-              <li><strong>Cabang <code>Weekend=Y, Weather=R</code> (4 baris: 1Y, 3N):</strong> <code>Company=N</code> (0Y, 1N -&gt; <strong>Leaf: No</strong>, Gini=0); <code>Company=Y</code> (1Y, 2N -&gt; mayoritas <strong>Leaf: No</strong>).</li>
+              <li><strong>Cabang <code>Weekend=Y, Weather=S</code> (4 baris: 3Y, 1N):</strong><br>
+                - <code>Company=Y</code> (2Y, 0N): $\\text{Gini} = 1 - (1^2 + 0^2) = 0$ -&gt; <strong>Leaf: Yes</strong> (murni).<br>
+                - <code>Company=N</code> (1Y, 1N): $\\text{Gini} = 1 - (0.5^2 + 0.5^2) = 0.5$ -&gt; seri 50:50, mayoritas parent = <strong>Yes (Tie)</strong>.
+              </li>
+              <li><strong>Cabang <code>Weekend=Y, Weather=R</code> (4 baris: 1Y, 3N):</strong><br>
+                - <code>Company=N</code> (0Y, 1N): $\\text{Gini} = 1 - (0^2 + 1^2) = 0$ -&gt; <strong>Leaf: No</strong> (murni).<br>
+                - <code>Company=Y</code> (1Y, 2N): $\\text{Gini} = 1 - \\left(\\left(\\frac{1}{3}\\right)^2 + \\left(\\frac{2}{3}\\right)^2\\right) = \\frac{4}{9} \\approx 0.4444$ -&gt; mayoritas <strong>Leaf: No</strong>.
+              </li>
             </ul>
 
             <div class="uas-tree-wrap">
